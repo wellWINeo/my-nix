@@ -20,7 +20,6 @@ in
     # IPv6 is disabled on this host, matching Veles's network configuration.
     kernel.sysctl."net.ipv6.conf.all.disable_ipv6" = 1;
   };
-  boot.initrd.systemd.enable = false;
   fileSystems."/" = {
     device = "/dev/vda1";
     fsType = "ext4";

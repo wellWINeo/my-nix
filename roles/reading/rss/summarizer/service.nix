@@ -66,8 +66,8 @@ in
           api_key = cfg.minifluxApiKey;
         };
         llm = {
-          model = "~deepseek/deepseek-v4-flash-latest";
-          base_url = "https://openrouter.ai/api/v1";
+          model = "deepseek-v4.1-flash-1017";
+          base_url = "https://inference.do-ai.run/v1";
           api_key = "PLACEHOLDER";
         };
         agents = {

@@ -4,7 +4,7 @@ Guide for AI coding agents working in this NixOS configuration repository.
 
 ## Project Overview
 
-This is a NixOS configuration repository using Flakes (nixos-25.11 channel) to manage multiple machines and standalone home-manager configs:
+This is a NixOS configuration repository using Flakes (NixOS 26.11 stable) to manage multiple machines and standalone Home Manager configs. Home Manager follows its independently pinned rolling inputs:
 
 - **mokosh**: Main VPS (1 CPU, 2GB RAM) — website, mail, VPN, vault, blog, RSS, calibre, backup
 - **veles**: VPS (1 CPU, 1GB RAM, Russia) — xray relay, stream-forwarder to mokosh
@@ -55,10 +55,10 @@ Keep GitHub input URLs branch- or tag-based; pin exact revisions only in `flake.
 
 | Input | Purpose |
 |-------|---------|
-| `nixpkgs` | nixos-25.11 stable |
+| `nixpkgs` | nixos-26.11 stable |
 | `nixpkgs-unstable` | Used for select packages (e.g. `xray` on veles/buyan/nixpi) |
 | `nixos-hardware` | Hardware-specific tweaks (RPi4) |
-| `home-manager` | User environment management (release-25.11) |
+| `home-manager` | User environment management (independently pinned rolling branch) |
 | `miniflux-summarizer` | RSS feed summarizer package (mokosh overlay) |
 | `agent-skills` | Home-manager module for coding agent config deployment |
 

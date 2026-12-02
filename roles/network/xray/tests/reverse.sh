@@ -295,7 +295,7 @@ printf '%s' "$originVhost" | jq -e '
 
 # HTTP-01 issuance (no DNS-01): NixOS's vhost enableACME must reload nginx on
 # renewal and must not carry a dnsProvider.
-nix eval --impure --json --expr 'let f = builtins.getFlake "'"$flake"'"; in f.nixosConfigurations.veles.config.security.acme.certs."sunny-bee-on-the-flower.net.by"' |
+nix eval --impure --json --expr 'let f = builtins.getFlake "'"$flake"'"; cert = f.nixosConfigurations.veles.config.security.acme.certs."sunny-bee-on-the-flower.net.by"; in { inherit (cert) reloadServices dnsProvider; }' |
   jq -e '(.reloadServices | index("nginx.service") != null) and (.dnsProvider == null)' >/dev/null
 
 # The common 443 stays a STREAM listener: no Nginx HTTP vhost may bind public

@@ -1,6 +1,6 @@
 # my-nix
 
-Personal NixOS configuration repository for managing multiple machines and standalone home-manager configs using Nix Flakes (nixos-25.11).
+Personal NixOS configuration repository for managing multiple machines and standalone Home Manager configs using Nix Flakes (NixOS 26.11 stable). Home Manager follows its independently pinned rolling inputs.
 
 ## Machines
 

@@ -333,7 +333,7 @@ Before editing, validating, previewing, checking drift, or applying Cloudflare D
 
 1. Create `machines/<hostname>/default.nix` following the machine config pattern
 2. Add to `flake.nix` `nixosConfigurations` with appropriate system and modules
-3. Set `system.stateVersion = "26.05"`
+3. Set `system.stateVersion = "26.11"`
 4. Configure networking and roles
 5. If machine needs per-machine overlays, add them inline in the `modules` list
 

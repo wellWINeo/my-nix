@@ -1,7 +1,7 @@
 {
-  ifname,
   ip,
   gatewayIP,
+  ...
 }:
 
 { config, ... }:
@@ -9,7 +9,6 @@
 let
   hostname = config.networking.hostName;
   secrets = import ../../secrets;
-  mokoshIp = secrets.ip.mokosh.address;
   selectProxyUser = import ../../common/select-proxy-user.nix;
   nixpiXrayUser = selectProxyUser hostname secrets.singBoxUsers;
 in
@@ -40,13 +39,6 @@ in
     hostMAC = "DC:A6:32:07:25:C1";
     hostIP = ip;
     gatewayIP = gatewayIP;
-  };
-
-  roles.wireguard-client = {
-    enable = true;
-    ip = "10.20.0.25";
-    endpoint = "${mokoshIp}:51820";
-    serverPubKey = secrets.wireguard.mokosh-pubkey;
   };
 
   services.tailscale = {

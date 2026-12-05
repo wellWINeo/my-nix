@@ -27,15 +27,20 @@ in
 
     services.samba = {
       enable = true;
-      openFirewall = true;
+      # Global openings are disabled; SMB ports are opened only on the LAN
+      # (end0) and Tailscale (tailscale0) interfaces below.
+      openFirewall = false;
       settings = {
         global = {
           workgroup = "WORKGROUP";
           security = "user";
           "server string" = cfg.hostname;
           "netbios name" = cfg.hostname;
-          "hosts allow" = "10.20.0. 192.168.0. 127.0.0.1 localhost";
-          "hosts deny" = "0.0.0.0/0";
+          # Explicit allowlist: loopback, LAN, and the exact Tailscale CGNAT
+          # v4/v6 prefixes. Everything else (including non-loopback IPv6) is
+          # denied by the catch-all "hosts deny" below.
+          "hosts allow" = "127.0.0.1 ::1 192.168.0. 100.64.0.0/10 fd7a:115c:a1e0::/48";
+          "hosts deny" = "ALL";
           "client min protocol" = "NT1";
           "server min protocol" = "NT1";
           "map to guest" = "Bad User";
@@ -114,5 +119,29 @@ in
     networking.firewall.extraCommands = ''
       iptables -t raw -A OUTPUT -p udp -m udp --dport 137 -j CT --helper netbios-ns
     '';
+
+    # SMB/NetBIOS ports only on the LAN and Tailscale interfaces (nixpi).
+    networking.firewall.interfaces = {
+      end0 = {
+        allowedTCPPorts = [
+          139
+          445
+        ];
+        allowedUDPPorts = [
+          137
+          138
+        ];
+      };
+      tailscale0 = {
+        allowedTCPPorts = [
+          139
+          445
+        ];
+        allowedUDPPorts = [
+          137
+          138
+        ];
+      };
+    };
   };
 }

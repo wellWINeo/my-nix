@@ -6,6 +6,6 @@ in
 {
   imports = [
     (import ./configuration.nix facts)
-    (import ./workloads.nix facts)
+    ./workloads.nix
   ];
 }

@@ -136,7 +136,7 @@ Complex roles are organized into subdirectories under `roles/`:
 | Directory | Contents |
 |-----------|----------|
 | `roles/communication/` | `mail.nix` |
-| `roles/network/` | `sing-box/` (client + server), `wireguard/` (client + router), `xray/` (server + relay + client), `sni-router.nix`, `stream-forwarder.nix` |
+| `roles/network/` | `sing-box/` (client + server), `xray/` (server + relay + client), `sni-router.nix`, `stream-forwarder.nix` |
 | `roles/reading/` | `calibre.nix`, `rss/` (miniflux + summarizer + backup) |
 | `roles/router/` | `dhcp.nix`, `dns.nix`, `nginx.nix` (home nginx with PAC proxy) |
 
@@ -241,7 +241,7 @@ Home-manager option namespaces:
 | `machines/` | Per-machine NixOS configurations (`buyan/`, `mokosh/`, `nixpi/`, `veles/`) |
 | `roles/` | Reusable service modules — auto-discovered via `default.nix` |
 | `roles/communication/` | Mail server role |
-| `roles/network/` | Proxy/VPN roles (sing-box, wireguard, xray) |
+| `roles/network/` | Proxy/VPN roles (sing-box, xray) |
 | `roles/reading/` | Reading roles (calibre, rss/miniflux) |
 | `roles/router/` | Home router roles (dhcp, dns, nginx with PAC) |
 | `common/` | Shared configs, utilities, and reusable modules |
@@ -296,7 +296,6 @@ secrets = import ../../secrets;
 **Key secret paths used**:
 - `secrets.ip.<host>.address` / `.gateway` — machine IPs
 - `secrets.singBoxUsers` — list of proxy users with `uuid`, `name`, `password`, `hosts`
-- `secrets.wireguard.mokosh-pubkey` — WireGuard public key
 - `secrets.xray.reality.publicKey` / `.shortIds` — Xray Reality keys
 - `secrets.miniflux.apiKey` — Miniflux API key
 - `secrets.hashedPassword` — user login password hash

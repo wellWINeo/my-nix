@@ -39,7 +39,6 @@ Personal NixOS configuration repository for managing multiple machines and stand
 │   ├── communication/       # Mail server
 │   ├── network/             # Proxy/VPN roles
 │   │   ├── sing-box/        #   client + server
-│   │   ├── wireguard/       #   client + router
 │   │   ├── xray/            #   server + relay + client
 │   │   ├── sni-router.nix   #   SNI-based routing
 │   │   └── stream-forwarder.nix
@@ -201,9 +200,12 @@ encrypted backup flow.
 `roles.vpn` runs Headscale and Headplane on `mokosh` at
 `https://headscale.uspenskiy.tech`; the Headplane UI is at `/admin/` and is
 protected by HTTP Basic Auth plus a Headscale API key. The embedded DERP/STUN
-relay is self-hosted on mokosh. `nixpi` runs Tailscale in parallel with its
-existing WireGuard client; WireGuard remains the active fallback until a
-separately approved retirement change.
+relay is self-hosted on mokosh. `nixpi` runs Tailscale for remote access;
+the former WireGuard client/router roles have been removed. Remote Samba and
+Transmission access goes through the tailnet (`100.64.0.0/10`,
+`fd7a:115c:a1e0::/48`); the Transmission Web UI is proxied at
+`http://nixpi.ts` (LAN alias `torrent.home`), while direct RPC stays
+IPv4-only on port 9091 via NixPi's Tailscale IPv4.
 
 ## Machine configuration
 

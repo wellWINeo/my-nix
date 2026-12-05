@@ -66,5 +66,5 @@ in
   users.users.root.openssh.authorizedKeys.keys = [ secrets.sshKey ];
 
   services.qemuGuest.enable = true;
-  system.stateVersion = "23.11";
+  system.stateVersion = "26.11";
 }

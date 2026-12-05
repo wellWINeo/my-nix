@@ -1,6 +1,6 @@
 # my-nix
 
-Personal NixOS configuration repository for managing multiple machines and standalone home-manager configs using Nix Flakes (nixos-25.11).
+Personal NixOS configuration repository for managing multiple machines and standalone Home Manager configs using Nix Flakes (NixOS 26.11 stable). Home Manager follows its independently pinned rolling inputs.
 
 ## Machines
 
@@ -220,7 +220,7 @@ Put reusable service behavior in a role under `roles/`, not in a machine's workl
 1. Create `machines/<hostname>/default.nix`, `configuration.nix`, and `workloads.nix` using the three-file layout above.
 2. Add to `flake.nix` under `nixosConfigurations` with the appropriate system.
 3. Keep host-specific system setup in `configuration.nix`; import and enable needed roles/profiles in `workloads.nix`.
-4. Set `system.stateVersion = "26.05"`.
+4. Set `system.stateVersion = "26.11"`.
 
 ## Bootstrapping a DigitalOcean Droplet
 

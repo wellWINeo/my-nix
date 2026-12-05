@@ -23,6 +23,12 @@ let
     else
       fail "record field `${field}` must be an absolute DNS name ending in `.`";
 
+  dnsTxtPresentation =
+    value:
+    "\"${
+      builtins.replaceStrings [ "\\" "\"" "\t" "\n" "\r" ] [ "\\\\" "\\\"" "\\009" "\\010" "\\013" ] value
+    }\"";
+
   renderTtl =
     ttl:
     if ttl == "auto" then
@@ -117,7 +123,7 @@ let
     if record.type == "A" then
       common
       // {
-        target = requiredString record "address";
+        rdata = requiredString record "address";
       }
     else if
       lib.elem record.type [
@@ -127,7 +133,7 @@ let
     then
       common
       // {
-        target = absoluteTarget record "target";
+        rdata = absoluteTarget record "target";
       }
     else if record.type == "MX" then
       assert require (
@@ -138,15 +144,14 @@ let
       ) "MX `priority` must be an integer from 0 through 65535";
       common
       // {
-        target = absoluteTarget record "exchange";
-        mxpreference = record.priority;
+        rdata = "${toString record.priority} ${absoluteTarget record "exchange"}";
       }
     else
       common
       // {
-        target =
+        rdata =
           if record ? text && builtins.isString record.text then
-            record.text
+            dnsTxtPresentation record.text
           else
             fail "TXT record field `text` must be a string";
       };

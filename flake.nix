@@ -2,7 +2,7 @@
   description = "o__ni's nix flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     sbomnix.url = "github:tiiuae/sbomnix";
     nixos-hardware = {
@@ -177,7 +177,7 @@
           ./common/server.nix
           ./users/o__ni
           ./images/do-generic
-          { system.stateVersion = "26.05"; }
+          { system.stateVersion = "26.11"; }
         ];
       };
 

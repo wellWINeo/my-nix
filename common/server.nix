@@ -39,6 +39,8 @@ with lib;
     };
   };
 
+  networking.firewall.checkReversePath = mkDefault "strict";
+
   # nginx ports
   networking.firewall.allowedTCPPorts = mkIf config.services.nginx.enable [
     80

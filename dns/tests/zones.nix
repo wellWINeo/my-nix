@@ -35,6 +35,18 @@
         text = "v=spf1 -all";
         ttl = 3600;
       }
+      {
+        type = "TXT";
+        name = "quote";
+        text = "a \"quoted\" \\ value";
+        ttl = 3600;
+      }
+      {
+        type = "TXT";
+        name = "controls";
+        text = "tab\tline\nreturn\r";
+        ttl = 3600;
+      }
     ];
   };
 }

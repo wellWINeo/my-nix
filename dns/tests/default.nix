@@ -78,21 +78,24 @@ pkgs.runCommand "dns-render-test"
       .registrars == [{"name": "none", "type": "NONE"}]
       and .dns_providers == [{"name": "cloudflare", "type": "CLOUDFLAREAPI"}]
       and .domains[0].name == "example.test"
-      and [.domains[0].records[].type] == ["A", "CNAME", "ALIAS", "MX", "TXT"]
+      and [.domains[0].records[].type] == ["A", "CNAME", "ALIAS", "MX", "TXT", "TXT", "TXT"]
       and .domains[0].records[0].meta.cloudflare_proxy == "on"
       and .domains[0].records[1].meta.cloudflare_proxy == "off"
       and .domains[0].records[2].meta.cloudflare_proxy == "on"
-      and .domains[0].records[3].mxpreference == 10
-      and .domains[0].records[4].target == "v=spf1 -all"
-      and .domains[0].records[0].target == "192.0.2.10"
+      and .domains[0].records[3].rdata == "10 mail.example.test."
+      and .domains[0].records[4].rdata == "\"v=spf1 -all\""
+      and .domains[0].records[5].rdata == "\"a \\\"quoted\\\" \\\\ value\""
+      and .domains[0].records[6].rdata == "\"tab\\009line\\010return\\013\""
+      and .domains[0].records[0].rdata == "192.0.2.10"
       and .domains[0].records[0].ttl == 1
-      and .domains[0].records[1].target == "origin.example.net."
+      and .domains[0].records[1].rdata == "origin.example.net."
       and .domains[0].records[1].ttl == 300
-      and .domains[0].records[2].target == "pages.example.net."
+      and .domains[0].records[2].rdata == "pages.example.net."
       and .domains[0].records[2].ttl == 1
-      and .domains[0].records[3].target == "mail.example.test."
       and .domains[0].records[3].ttl == 3600
       and .domains[0].records[4].ttl == 3600
+      and .domains[0].records[5].ttl == 3600
+      and .domains[0].records[6].ttl == 3600
     ' ${ir} >/dev/null
 
     touch "$out"

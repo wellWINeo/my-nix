@@ -19,8 +19,8 @@ This is a NixOS configuration repository using Flakes (NixOS 26.11 stable) to ma
 # Requires secrets/secrets.json — if not unlocked, use the dummy file first:
 make setup-dummy-secrets  # copies secrets/secrets.dummy.json → secrets/secrets.json
 make check
-# Or directly:
-nix flake check 'path:.' --all-systems
+# Note: bare `nix flake check 'path:.' --all-systems` is shallower — it skips
+# the full-instantiation pass that surfaces evaluation warnings.
 
 # Format all Nix files
 nixfmt .

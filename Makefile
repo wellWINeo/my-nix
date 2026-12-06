@@ -44,6 +44,10 @@ fmt:
 
 check:
 	nix flake check 'path:.' --all-systems
+	# Fully instantiate every configuration so evaluation warnings (renamed
+	# options, etc.) surface; `nix flake check` only forces toplevel to WHNF.
+	nix eval 'path:.#nixosConfigurations' --json --apply 'cs: builtins.mapAttrs (_: c: c.config.system.build.toplevel.drvPath) cs' > /dev/null
+	nix eval 'path:.#homeConfigurations' --json --apply 'cs: builtins.mapAttrs (_: c: c.activationPackage.drvPath) cs' > /dev/null
 
 dns\:plan:
 	nix run .#dns-preview --

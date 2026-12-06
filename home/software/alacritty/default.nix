@@ -39,7 +39,7 @@ in
             y = 6;
           };
         }
-        // lib.optionalAttrs pkgs.stdenv.isDarwin {
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
           decorations = "Buttonless";
           option_as_alt = "Both";
         };

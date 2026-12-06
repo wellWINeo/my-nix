@@ -169,7 +169,7 @@ make setup-dummy-secrets # Copy placeholder secrets (for CI/agents)
 | `make lock` | Re-encrypt all secrets |
 | `make setup-dummy-secrets` | Copy placeholder secrets for CI/agents |
 | `make install-secrets` | Copy secrets to /etc/nixos/secrets based on spec.txt |
-| `make check` | Run `nix flake check` |
+| `make check` | Run `nix flake check`, then fully evaluate all NixOS/home configs to surface evaluation warnings |
 | `make switch` | Deploy configuration to current NixOS machine |
 | `make apply:home` | Apply home-manager config for current user@hostname |
 | `make apply:home:ATTR` | Apply specific home-manager config by attribute name |

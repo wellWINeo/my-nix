@@ -84,7 +84,7 @@ in
   };
 
   services.journald = {
-    storage = "volatile";
+    settings.Journal.Storage = "volatile";
   };
 
   system.stateVersion = "26.11";

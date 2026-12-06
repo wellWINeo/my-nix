@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 with lib;
 
 let
@@ -59,6 +64,8 @@ in
     roles.backup.paths = [ "/var/lib/stalwart-mail" ];
     services.stalwart = {
       enable = true;
+      # pkgs.stalwart is a warning alias for stalwart_0_15; use the package directly.
+      package = pkgs.stalwart_0_15;
       openFirewall = false;
       # TODO: migrate /var/lib/stalwart-mail → /var/lib/stalwart on the server,
       # then remove dataDir pin and update store.rocksdb.path + backup path

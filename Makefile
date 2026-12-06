@@ -47,7 +47,11 @@ check:
 	# Fully instantiate every configuration so evaluation warnings (renamed
 	# options, etc.) surface; `nix flake check` only forces toplevel to WHNF.
 	nix eval 'path:.#nixosConfigurations' --json --apply 'cs: builtins.mapAttrs (_: c: c.config.system.build.toplevel.drvPath) cs' > /dev/null
-	nix eval 'path:.#homeConfigurations' --json --apply 'cs: builtins.mapAttrs (_: c: c.activationPackage.drvPath) cs' > /dev/null
+	# Home configs are macOS-only; the agent-skills input uses IFD that only
+	# builds on darwin, so skip this pass elsewhere (e.g. Linux CI).
+	if [ "$$(uname)" = "Darwin" ]; then \
+		nix eval 'path:.#homeConfigurations' --json --apply 'cs: builtins.mapAttrs (_: c: c.activationPackage.drvPath) cs' > /dev/null; \
+	fi
 
 dns\:plan:
 	nix run .#dns-preview --

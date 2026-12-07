@@ -7,11 +7,22 @@
   zsh,
 }:
 
+let
+  manifest = lib.importTOML "${src}/pyproject.toml";
+  versionFile = manifest.tool.hatch.version.path;
+  versionMatch = builtins.match ''.*__version__ = "([^"]+)".*'' (
+    builtins.readFile "${src}/${versionFile}"
+  );
+  version =
+    if versionMatch == null then
+      throw "Cannot read the Kaiten CLI version from ${versionFile}"
+    else
+      builtins.head versionMatch;
+in
 python3Packages.buildPythonApplication {
   pname = "kaiten-cli";
-  version = "0.3.3";
   pyproject = true;
-  inherit src;
+  inherit src version;
   patches = [ ./click-locales.patch ];
 
   build-system = [ python3Packages.hatchling ];
@@ -53,7 +64,12 @@ python3Packages.buildPythonApplication {
         unset KAITEN_DOMAIN KAITEN_TOKEN KAITEN_LIVE
 
         pytest -m 'not live'
-        "$out/bin/kaiten" --locale en --version | grep -F '0.3.3'
+        actualVersion=$("$out/bin/kaiten" --locale en --version)
+        expectedVersion=${lib.escapeShellArg "kaiten, version ${version}"}
+        if [ "$actualVersion" != "$expectedVersion" ]; then
+          printf 'Expected %s, got %s\n' "$expectedVersion" "$actualVersion" >&2
+          exit 1
+        fi
         "$out/bin/kaiten" --locale en --help >/dev/null
         "$out/bin/kaiten" --locale ru --help >/dev/null
         "$out/bin/kaiten" --locale en agent-help >/dev/null

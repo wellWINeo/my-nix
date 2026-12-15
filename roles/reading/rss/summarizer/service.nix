@@ -69,6 +69,8 @@ in
           model = "deepseek-v4.1-flash-1017";
           base_url = "https://inference.do-ai.run/v1";
           api_key = "PLACEHOLDER";
+          timeout_seconds = 180;
+          max_attempts = 3;
         };
         agents = {
           tech-daily = {

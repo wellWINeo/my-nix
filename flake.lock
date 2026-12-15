@@ -242,11 +242,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793512849,
-        "narHash": "sha256-kMG34vxlWY5bQj/wHUjfnm9xcV7sAloUGsNzs2SsNE8=",
+        "lastModified": 1797348191,
+        "narHash": "sha256-6CZq6dmiVtznkby+l8rezSqlCM3cDch7tDm6iwWBoaM=",
         "owner": "wellWINeo",
         "repo": "miniflux-summarizer",
-        "rev": "9944aab0c1692c345e2c25a2d2dd31ce3e1b8a50",
+        "rev": "37ef475e215413e047bb38f48a1d1e07077aeb4b",
         "type": "github"
       },
       "original": {

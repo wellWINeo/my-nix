@@ -123,17 +123,10 @@
                   anytype-mcp = packages.anytype-mcp;
                 }
               )
-              (
-                final: prev:
-                let
-                  package = inputs.miniflux-summarizer.packages.${prev.stdenv.hostPlatform.system}.default;
-                in
-                {
-                  miniflux-summarizer = package.overridePythonAttrs (old: {
-                    patches = (old.patches or [ ]) ++ [ ./roles/reading/rss/summarizer/llm-timeout-retries.patch ];
-                  });
-                }
-              )
+              (final: prev: {
+                miniflux-summarizer =
+                  inputs.miniflux-summarizer.packages.${prev.stdenv.hostPlatform.system}.default;
+              })
             ];
           }
           ./machines/mokosh

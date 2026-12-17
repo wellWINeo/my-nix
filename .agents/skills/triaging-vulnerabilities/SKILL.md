@@ -1,13 +1,15 @@
 ---
 name: triaging-vulnerabilities
-description: Use when triaging, categorizing, labeling, or closing security issues created by the buildtime SBOM vulnerability scan in this repository.
+description: Use when reviewing the buildtime SBOM vulnerability inventory or triaging, categorizing, labeling, or closing its existing security issues.
 ---
 
 # Triaging vulnerability issues
 
 ## Scope
 
-The vulnerability workflow (`scripts/vulnerability/`, `.github/workflows/vulnerability-scan.yml`) creates one marker-keyed issue per advisory under the title `Security: <advisory> in <package>`. Triage assigns each issue exactly one category label. Use this skill before categorizing scan issues, applying triage labels, or closing issues as not affected.
+The vulnerability workflow produces a read-only inventory, not GitHub issues. Download `buildtime-vulnerability-inventory` from a successful run and review the advisory, package, versions, hosts and path evidence in `vulnerability-report.json`. Confirm advisory applicability and runtime presence, then check deployed configuration and network exposure. Track a finding as an open security issue only when evidence confirms that an unauthenticated remote actor can cause a meaningful compromise. Keep unconfirmed findings in the inventory; they are not automatically `not_affected`. Publishing is separate; never publish the raw inventory.
+
+The issue procedure below is for existing marker-keyed issues (`Security: <advisory> in <package>`). Triage assigns each such issue exactly one category label. See [the remediation guide](../../../docs/vulnerability-remediation.md) for workflow coverage and limits.
 
 ## Categories and labels
 
@@ -44,10 +46,10 @@ Only `vuln:not_affected` and `vuln:wontfix` suppress. Removing a suppression lab
 
 ```bash
 gh issue edit <number> --repo wellWINeo/my-nix --add-label "vuln:<category>"
-gh issue close <number> --repo wellWINeo/my-nix --comment "Triaged **not affected**: <rationale>. Suppressed via \`vuln:not_affected\`; the scanner keeps this closed while the label stays. See .agents/skills/triaging-vulnerabilities."
+gh issue close <number> --repo wellWINeo/my-nix --comment "Triaged **not affected**: <rationale>. Suppressed via \`vuln:not_affected\`. See .agents/skills/triaging-vulnerabilities."
 ```
 
-Close only `not_affected` (and explicit `wontfix`) issues. The reconcile step in the workflow treats those labels as suppression; all other categories stay open.
+Close only `not_affected` (and explicit `wontfix`) issues under this categorization procedure. These labels affect the separate publisher only; the scan workflow does not reopen, close, or update issues.
 
 ## Scanner feedback (misdetections)
 

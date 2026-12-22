@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    sbomnix.url = "github:tiiuae/sbomnix";
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -261,9 +260,6 @@
             ])
             {
               kaiten-mcp = pkgs.kaiten-mcp;
-              vulnix = pkgs.vulnix;
-              sbomnix = inputs.sbomnix.packages.${system}.sbomnix;
-              grype = nixpkgs-unstable.legacyPackages.${system}.grype;
             }
         // dnsOutputs.packages.${system}
         // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {

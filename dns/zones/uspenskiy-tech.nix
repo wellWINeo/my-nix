@@ -57,6 +57,13 @@
       ttl = "auto";
     }
     {
+      type = "CNAME";
+      name = "toodles.playground";
+      target = "toodles-5sx.pages.dev.";
+      proxied = false;
+      ttl = "auto";
+    }
+    {
       type = "ALIAS";
       name = "@";
       target = "website-63n.pages.dev.";

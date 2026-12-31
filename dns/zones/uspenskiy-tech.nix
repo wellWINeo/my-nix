@@ -59,7 +59,7 @@
     {
       type = "CNAME";
       name = "toodles.playground";
-      target = "toodles-5sx.pages.dev.";
+      target = "toodles-git.pages.dev.";
       proxied = false;
       ttl = "auto";
     }
